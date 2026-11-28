@@ -135,6 +135,7 @@ import { LabAlertScheduler } from './services/lab-alert.scheduler';
 import { PrintClientService } from '../prints/services/print-client.service';
 import { PatientRecordsService } from './services/patient-records.service';
 import { PatientSelfController } from './controllers/patient-self.controller';
+import { IdentityRegistryClient } from './services/identity-registry.client';
 
 @Module({
   imports: [
@@ -226,7 +227,7 @@ import { PatientSelfController } from './controllers/patient-self.controller';
     NotificationsController,
     NotificationTriggersController,
   ],
-  providers: [
+  providers: [IdentityRegistryClient, 
     PatientRecordsService,
     CodeGeneratorService,
     BarcodeService,

@@ -27,8 +27,8 @@ export class PatientEntity extends LisBaseEntity {
    * on the id is preferred over the phone so a changed number keeps one record.
    */
   @Index()
-  @Column({ name: 'external_user_id', type: 'text', nullable: true })
-  externalUserId!: string | null;
+  @Column({ name: 'user_id', type: 'text', nullable: true })
+  userId!: string | null;
 
   /** Conversation-engine participant id, when the patient came from a chat. */
   @Index()

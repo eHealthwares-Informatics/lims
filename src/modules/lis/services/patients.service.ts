@@ -4,12 +4,14 @@ import { Repository } from 'typeorm';
 import { PatientEntity } from '../entities';
 import { BaseLisService } from './base-lis.service';
 import { CreatePatientDto } from '../dto/patient.dto';
+import { IdentityRegistryClient } from './identity-registry.client';
 import { TenantContext } from '../../../common/tenant-context';
 
 @Injectable()
 export class PatientsService extends BaseLisService<PatientEntity> {
   constructor(
     @InjectRepository(PatientEntity) repo: Repository<PatientEntity>,
+    private readonly registry: IdentityRegistryClient,
   ) {
     super(repo, 'patients');
   }
@@ -37,8 +39,19 @@ export class PatientsService extends BaseLisService<PatientEntity> {
   }
 
   async create(payload: CreatePatientDto, tenant?: TenantContext): Promise<any> {
+    // Claim the person first: a number already owned in this organisation is
+    // refused (409) rather than becoming a second patient record.
+    const userId = await this.registry.claim({
+      organizationId: tenant?.organizationId ?? null,
+      name: [payload.firstName, payload.lastName].filter(Boolean).join(' ') || payload.patientId,
+      phone: payload.phone ?? null,
+      email: payload.email ?? null,
+      artifactId: payload.patientId,
+    });
+
     const item = await this.repo.save(
       this.repo.create({
+        userId,
         patientId: payload.patientId,
         firstName: payload.firstName,
         lastName: payload.lastName,

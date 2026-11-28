@@ -70,7 +70,14 @@ export class ConversationDispatchService {
     eventType: string;
     relatedEntityType?: string | null;
     relatedEntityId?: string | null;
-  }): Promise<{ ok: boolean; exchangeId?: string | null; deliveries: string[]; error?: string }> {
+  }): Promise<{
+    ok: boolean;
+    exchangeId?: string | null;
+    deliveries: string[];
+    /** Print artifacts generated from the template's a4_print/pos_print bodies. */
+    prints?: Record<string, unknown> | null;
+    error?: string;
+  }> {
     const recipients = {
       phone: params.phone ?? undefined,
       email: params.email ?? undefined,
@@ -118,6 +125,7 @@ export class ConversationDispatchService {
         ok: sent > 0,
         exchangeId: deliveries[0] ?? null,
         deliveries,
+        prints: data?.prints ?? null,
         error:
           sent > 0
             ? undefined
