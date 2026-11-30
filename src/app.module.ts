@@ -7,6 +7,7 @@ import { TypeOrmModuleOptions } from '@nestjs/typeorm/dist/interfaces/typeorm-op
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { HealthController } from './modules/health/controllers/health.controller';
 import { LisModule } from './modules/lis/lis.module';
+import { ActivityModule } from './modules/activity/activity.module';
 
 
 @Module({
@@ -32,6 +33,7 @@ import { LisModule } from './modules/lis/lis.module';
       },
     }),
     LisModule,
+    ActivityModule,
   ],
   controllers: [HealthController],
   providers: [

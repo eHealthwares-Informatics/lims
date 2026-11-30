@@ -42,7 +42,7 @@ export class PatientRecordsService {
     phone?: string | null;
   }): Promise<PatientEntity | null> {
     const candidates: Array<Record<string, unknown>> = [];
-    if (identity.userId) candidates.push({ externalUserId: identity.userId });
+    if (identity.userId) candidates.push({ userId: identity.userId });
     if (identity.participantId) {
       candidates.push({ participantId: identity.participantId });
     }
