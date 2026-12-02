@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { RequestMetricsModule } from './common/request-metrics/request-metrics.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -12,6 +13,7 @@ import { ActivityModule } from './modules/activity/activity.module';
 
 @Module({
   imports: [
+    RequestMetricsModule.forRoot('lims'),
     ConfigModule.forRoot({ isGlobal: true }),
     JwtModule.register({}),
     TypeOrmModule.forRootAsync({
